@@ -1,189 +1,475 @@
-# Energiya Monitoring Tizimi — Imitatsiya, Ma’lumot Almashish va Boshqaruv
+# Energy Monitoring System: Simulation, Data Acquisition, and Cloud-Based Monitoring
 
-**Elektr energetika tizimlarini modellashtirish, simulyatsiya qilish va monitoring qilish uchun apparat-dasturiy platforma**
+**A hardware–software research platform for modelling, simulating, instrumenting, and monitoring electrical energy-system components**
 
-[![GitHub](https://img.shields.io/badge/GitHub-Repository-black?logo=github)](https://github.com/aaotemirov/Energiya_monitoringi_imitatsiyasi)
-[![License](https://img.shields.io/badge/License-To%20be%20defined-lightgrey)](#litsenziya)
+[![Repository](https://img.shields.io/badge/GitHub-Repository-181717?logo=github)](https://github.com/aaotemirov/Energiya_monitoringi_imitatsiyasi)
+[![Platform](https://img.shields.io/badge/Simulation-Proteus-blue)](https://www.labcenter.com/)
+[![Controller](https://img.shields.io/badge/Controller-Arduino%20Mega-00979D?logo=arduino)](https://www.arduino.cc/)
+[![Language](https://img.shields.io/badge/Language-Python-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Status](https://img.shields.io/badge/Status-Research%20prototype-orange)](#current-status-and-limitations)
 
----
-
-## 📌 Loyiha haqida
-
-Ushbu repository elektr energetika tizimining alohida funksional qismlarini **imitatsiya qilish, elektron sxemalarni modellashtirish, mikrokontroller asosida boshqarish va ma’lumot almashish jarayonlarini tadqiq qilish** uchun ishlab chiqilgan apparat-dasturiy yechimni o‘z ichiga oladi.
-
-Loyiha tarkibida **Proteus** muhitida ishlab chiqilgan elektron sxemalar, **Arduino Mega** mikrokontrolleriga tegishli dasturiy ta’minot, **Python** asosidagi Serial aloqa dasturlari hamda **MQTT** protokoli orqali ma’lumot almashish komponentlari mavjud.
-
-Tizimning asosiy qismlari elektr energiyasini **uzatish, qabul qilish, o‘zgartirish, boshqarish va monitoring qilish** jarayonlarini yagona tajriba muhiti doirasida o‘rganish imkonini beradi.
+> **Repository:** <https://github.com/aaotemirov/Energiya_monitoringi_imitatsiyasi>
 
 ---
 
-## 🎯 Loyiha maqsadi
+## 1. Project overview
 
-Loyihaning asosiy maqsadi elektr energetika tizimlarida qo‘llaniladigan apparat va kommunikatsiya komponentlarini real qurilmalarni ishga tushirishdan oldin **raqamli simulyatsiya va apparat-dasturiy integratsiya muhiti** orqali tadqiq qilishdan iborat.
+This repository contains an experimental hardware–software platform developed to study the modelling and simulation of electrical-energy-system components, microcontroller-based data acquisition, serial communication, and remote monitoring. The project combines electronic circuit models prepared in **Proteus Design Suite**, an **Arduino Mega**-based control and acquisition layer, and **Python** software for serial-data processing and cloud communication.
 
-Asosiy vazifalar:
+The repository is organised around four functional modules:
 
-* elektr energiyasini uzatish jarayonini modellashtirish;
-* elektr energiyasini qabul qilish jarayonini modellashtirish;
-* invertor qurilmasining ishlashini simulyatsiya qilish;
-* Arduino Mega asosida boshqaruvni tashkil etish;
-* Serial aloqa orqali ma’lumot almashish;
-* MQTT protokoli orqali ma’lumotlarni uzatish;
-* tizim komponentlarining o‘zaro integratsiyasini sinovdan o‘tkazish;
-* turli konfiguratsiyalar va tajriba natijalarini saqlash.
+1. **Energy transmission** – a Proteus model for investigating the electrical transmission section.
+2. **Energy reception** – a Proteus model and an Arduino Mega firmware image for the receiving and monitoring section.
+3. **Inverter** – a separate circuit model for studying DC/AC energy conversion.
+4. **Communication and monitoring** – serial-data acquisition and transfer to a cloud service.
 
----
+The platform is intended for experimental investigation and pre-prototype verification. A Proteus simulation is not, by itself, evidence of the performance, safety, or field reliability of a physical power installation. Any hardware deployment requires independent electrical protection, isolation, calibration, and safety validation.
 
-## 🧩 Tizimning umumiy arxitekturasi
+## 2. Research purpose and objectives
 
-Loyihaning funksional tuzilmasi quyidagi ketma-ketlik asosida tashkil etilgan:
+### 2.1. Purpose
+
+The purpose of the project is to provide an integrated experimental environment in which electrical subsystem models, embedded control, data exchange, and remote monitoring can be examined before or alongside the development of a physical prototype.
+
+### 2.2. Objectives
+
+The project addresses the following objectives:
+
+- model selected energy-transmission and energy-reception circuits;
+- simulate an inverter subsystem in Proteus;
+- connect an Arduino Mega-based control/acquisition model to the simulated system;
+- exchange data between the simulation and a host computer through a serial interface;
+- parse and map incoming measurements to monitoring variables using Python;
+- demonstrate cloud-oriented publication of selected measurements and source-status indicators;
+- provide a modular repository structure that supports repeatable simulation and further development.
+
+## 3. System architecture
+
+The platform is organised into a sequence of electrical, embedded, host-computing, and remote-monitoring layers.
 
 ```text
-                  ELEKTR ENERGIYA TIZIMI
-                           │
-             ┌─────────────┴─────────────┐
-             │                           │
-        UZATISH TIZIMI              INVERTOR
-             │                           │
-             └─────────────┬─────────────┘
-                           │
-                     QABUL TIZIMI
-                           │
-                       ARDUINO
-                           │
-                    SERIAL ALOQA
-                           │
-                         PYTHON
-                           │
-                         MQTT
-                           │
-                  MA’LUMOT ALMASHISH
-                           │
-                     MONITORING
+                 ELECTRICAL-ENERGY SYSTEM MODEL
+                               │
+             ┌─────────────────┼─────────────────┐
+             │                 │                 │
+       TRANSMISSION        INVERTER         RECEPTION
+          MODEL              MODEL             MODEL
+             │                 │                 │
+             └─────────────────┴─────────────────┘
+                               │
+                    ARDUINO MEGA INTERFACE
+                               │
+                     SERIAL COMMUNICATION
+                         (e.g., COM3)
+                               │
+                         PYTHON HOST
+                    parsing / mapping / logging
+                               │
+                   CLOUD COMMUNICATION LAYER
+                   Arduino IoT Cloud in v7 script
+                               │
+                    REMOTE MONITORING VARIABLES
+                electrical / environmental / status data
 ```
 
-Ushbu arxitektura elektr energetika obyektlarining fizik jarayonlarini elektron simulyatsiya, mikrokontroller va kommunikatsiya qatlamlari bilan birlashtirishga mo‘ljallangan.
+**Implementation note.** The folder is currently named `MQQT v2` in the repository. However, the inspected root-level `Serial_sent_v7.py` imports `ArduinoCloudClient` from `arduino_iot_cloud` and connects to **Arduino IoT Cloud**. Therefore, this README does not describe that script as a direct MQTT client. The directory name is retained here to match the existing repository path. The presence of an MQTT-specific Proteus project or earlier experimental files should not be interpreted as proof that the `Serial_sent_v7.py` implementation publishes directly to an MQTT broker.
 
----
+### 3.1. Functional layers
 
-# ⚡ Elektr energiyasini uzatish tizimi
+| Layer | Main component | Function |
+|---|---|---|
+| Electrical modelling | Proteus Design Suite | Models the transmission, reception, and inverter circuits |
+| Embedded interface | Arduino Mega | Exchanges measurement and control-related values with the simulated circuit |
+| Host-side processing | Python | Reads serial messages, parses values, maps variables, and logs events |
+| Remote monitoring | Arduino IoT Cloud in `Serial_sent_v7.py` | Publishes registered variables to a cloud dashboard/service |
 
-`1. Uzatish/` katalogida elektr energiyasini uzatish jarayonining Proteus muhitidagi modellariga tegishli fayllar joylashgan.
+## 4. Repository modules
 
-### Asosiy loyihalar
+### 4.1. Energy transmission model
 
-* `Azizbek_Uzatish.pdsprj`
-* `Simulyatsiya_1.1(Azizbek).pdsprj`
-* `Azizbek_Uzatish.PDF`
+**Directory:** `1. Uzatish/`
 
-Ushbu modul elektr energiyasini uzatish jarayonidagi elektron komponentlarning o‘zaro ishlashini simulyatsiya qilish uchun foydalaniladi.
+The transmission module contains Proteus project files and a PDF document associated with the model.
 
----
+| File | Description |
+|---|---|
+| `Azizbek_Uzatish.pdsprj` | Proteus project for the transmission section |
+| `Simulyatsiya_1.1(Azizbek).pdsprj` | An additional transmission-simulation project version |
+| `Azizbek_Uzatish.PDF` | PDF documentation or schematic export associated with the module |
+| `Project Backups/` | Proteus project backup files, where present |
 
-# 📥 Elektr energiyasini qabul qilish tizimi
+The module can be used to inspect circuit connections and simulate the selected transmission configuration. Its numerical operating limits must be taken from the actual circuit parameters and validated against the intended physical system.
 
-`2. Qabul/` katalogida elektr energiyasini qabul qilish va qayta ishlash qismiga tegishli loyihalar mavjud.
+### 4.2. Energy reception and Arduino interface
 
-### Asosiy fayllar
+**Directory:** `2. Qabul/`
 
-* `Qabul_V2.pdsprj`
-* `Qabul_V2.PDF`
-* `ARDUINO_MEGA_1.HEX`
+| File | Description |
+|---|---|
+| `Qabul_V2.pdsprj` | Proteus project for the reception section |
+| `Qabul_V2.PDF` | PDF documentation or schematic export associated with the module |
+| `ARDUINO_MEGA_1.HEX` | Firmware image referenced by the Proteus Arduino Mega model |
+| `Project Backups/` | Proteus project backup files, where present |
 
-Arduino Mega uchun tayyorlangan `.HEX` fayl mikrokontroller asosidagi boshqaruv jarayonlarini simulyatsiya qilishda qo‘llaniladi.
+The HEX image is intended to be associated with the corresponding Arduino Mega component in Proteus. The selected microcontroller model, clock configuration, firmware image, and pin mapping must be mutually consistent.
 
----
+### 4.3. Inverter model
 
-# 🔄 Invertor
+**Directory:** `Invertor/`
 
-`Invertor/` katalogida invertor qurilmasining Proteus muhitidagi modeli joylashgan.
+| File | Description |
+|---|---|
+| `Invertor.pdsprj` | Proteus project for the inverter subsystem |
+| `Project Backups/` | Project backup files, where present |
 
-### Asosiy loyiha
+This module provides a circuit-level simulation environment for examining the inverter configuration. Conversion efficiency or waveform-quality claims should only be reported after defining the input/output measurement points and carrying out a documented simulation or physical measurement procedure.
+
+### 4.4. Serial and cloud communication
+
+**Directory:** `MQQT v2/`
+
+The directory name is preserved exactly as it appears in the repository. It contains a Proteus project and several Python development versions used during the communication experiments.
+
+| File | Description |
+|---|---|
+| `mqqt_v2.pdsprj` | Proteus project stored in the communication directory |
+| `Python to serial/Serial sent.py` | Early serial-communication script |
+| `Python to serial/Serial_sent_v2.py` – `Serial_sent_v7.py` | Iterative script versions used during development |
+| `Project Backups/` | Project backup files, where present |
+
+The root-level `Serial_sent_v7.py` is also present. The current v7 script uses `pyserial` to read a serial port and the `arduino_iot_cloud` client to update cloud variables. Its visible configuration uses `COM3` and `9600` baud as defaults. These are configuration values, not universal requirements; they must be changed to match the user's serial-port assignment and the firmware configuration.
+
+## 5. Measurement variables and data model
+
+The v7 Python script registers and maps a set of variables associated with electrical and environmental conditions. The names below follow the variable mapping in the script; the physical meaning and units should be checked against the Proteus circuit, Arduino firmware, and sensor scaling used in a given experiment.
+
+| Domain | Variables / examples | Meaning indicated by the script |
+|---|---|---|
+| Ambient conditions | `harorat`, `namlik` | Ambient temperature and relative humidity |
+| Central supply | `Markaziy_U` | Central-supply voltage |
+| DC load | `DC_U`, `DC_I`, `DC_Pow` | DC-load voltage, current, and power |
+| AC load | `AC_U`, `AC_I`, `AC_Pow` | AC-load voltage, current, and power |
+| Solar/PV-related input | `QP_U`, `QP_Yo`, `QP_Ch` | Voltage, illumination, and dust-related indication |
+| Diesel generator | `DG_U`, `DG_hajm` | Generator voltage and fuel-volume indication |
+| Battery/storage | `AB_U`, `AB_T`, `AB_ZM` | Battery voltage, temperature, and state-of-charge indication |
+| Wind-related input | `sh_U`, `sh_tez`, `sh_yun` | Voltage, wind speed, and wind direction |
+| Source status | `status_M`, `status_SH`, `status_QP`, `status_DG`, `status_AB` | Boolean source-status indicators |
+
+**Important:** variable names do not, by themselves, establish sensor accuracy, calibration status, measurement range, or physical units. Those properties must be specified from the sensor datasheets and the actual circuit implementation. The terms `QP`, `DG`, `AB`, and `SH` are retained from the code and should be expanded consistently in any scientific paper.
+
+## 6. Mathematical model and evaluation quantities
+
+This section defines the mathematical quantities that can be used to process and evaluate measurements produced by the platform. The equations are calculation definitions; they do not imply that every quantity is already calculated internally by the current Python script. In particular, the script maps serial values to cloud variables, while the upstream Proteus/Arduino model is responsible for generating or calculating the values sent over the serial interface.
+
+### 6.1. DC electrical power
+
+For a DC circuit, instantaneous electrical power is calculated as
+
+$$
+P_{DC}(t)=U_{DC}(t)I_{DC}(t),
+$$
+
+where $U_{DC}$ is voltage in volts (V), $I_{DC}$ is current in amperes (A), and $P_{DC}$ is power in watts (W).
+
+For a quasi-steady operating interval, the mean power can be estimated from $N$ samples:
+
+$$
+\overline{P}_{DC}=\frac{1}{N}\sum_{k=1}^{N}U_{DC}[k]I_{DC}[k].
+$$
+
+### 6.2. AC active power
+
+For a single-phase AC circuit, active power is defined using the instantaneous voltage and current waveforms:
+
+$$
+P_{AC}=\frac{1}{T}\int_{t_0}^{t_0+T}u(t)i(t)\,dt.
+$$
+
+A sampled implementation is
+
+$$
+P_{AC}\approx\frac{1}{N}\sum_{k=1}^{N}u[k]i[k],
+$$
+
+provided that voltage and current samples are synchronised and cover an appropriate measurement interval. For sinusoidal conditions, the familiar expression is
+
+$$
+P_{AC}=U_{RMS}I_{RMS}\cos\varphi,
+$$
+
+where $\varphi$ is the phase displacement between voltage and current. The simplified expression should not be used as a substitute for waveform-based power calculation when substantial waveform distortion is present.
+
+### 6.3. Electrical energy
+
+Energy accumulated over an observation interval is
+
+$$
+E(t_0,t_1)=\int_{t_0}^{t_1}P(t)\,dt.
+$$
+
+For uniformly or non-uniformly sampled measurements, the trapezoidal approximation is
+
+$$
+E\approx\sum_{k=1}^{N-1}\frac{P[k]+P[k+1]}{2}\,(t_{k+1}-t_k).
+$$
+
+When power is measured in watts and time in seconds, the result is in joules. Conversion to watt-hours is
+
+$$
+E_{Wh}=\frac{E_J}{3600},\qquad E_{kWh}=\frac{E_J}{3.6\times10^6}.
+$$
+
+### 6.4. Inverter conversion efficiency
+
+If input and output power are measured at defined inverter terminals under the same operating condition, conversion efficiency can be estimated as
+
+$$
+\eta_{inv}=\frac{P_{out}}{P_{in}}\times100\%,
+$$
+
+where $P_{in}$ and $P_{out}$ are measured active powers. The measurement boundary, operating point, and treatment of auxiliary consumption should be stated when reporting this quantity.
+
+### 6.5. ADC scaling and calibration
+
+For an $n$-bit analogue-to-digital converter with reference voltage $V_{ref}$, an ideal code-to-voltage conversion can be represented as
+
+$$
+V_{raw}=\frac{D}{2^n-1}V_{ref},
+$$
+
+where $D$ is the digital code. A simple two-parameter calibration model is
+
+$$
+V_{cal}=aV_{raw}+b,
+$$
+
+where $a$ and $b$ are obtained from reference measurements. For a sensor with a voltage-to-physical-quantity transfer function, the corresponding sensor equation must also be applied. The appropriate ADC resolution, reference voltage, sensor transfer function, and calibration coefficients must be taken from the actual implementation rather than assumed from this README.
+
+### 6.6. State-of-charge representation
+
+The v7 script receives a battery charge variable `AB_ZM`, described in the code as a percentage. If the upstream model calculates state of charge, it may be represented as
+
+$$
+SoC(t)=\frac{Q_{remaining}(t)}{Q_{nominal}}\times100\%,
+$$
+
+where $Q_{remaining}$ and $Q_{nominal}$ use the same charge units. The method used to estimate $Q_{remaining}$ (for example, coulomb counting or a battery model) must be documented separately.
+
+### 6.7. Serial-to-cloud latency
+
+If timestamps are recorded at both the serial acquisition point and the cloud-update point, end-to-end delay can be estimated as
+
+$$
+\tau_k=t_{cloud,k}-t_{serial,k}.
+$$
+
+The mean latency over $N$ valid observations is
+
+$$
+\overline{\tau}=\frac{1}{N}\sum_{k=1}^{N}\tau_k.
+$$
+
+Reliable latency measurement requires synchronised or otherwise comparable clocks and clearly defined timestamp locations. The current v7 script should not be assumed to provide validated latency statistics unless timestamp logging is added and tested.
+
+### 6.8. Communication delivery ratio
+
+If transmitted and successfully received messages are counted using message identifiers or sequence numbers, the packet/message delivery ratio can be calculated as
+
+$$
+PDR=\frac{N_{received}}{N_{transmitted}}\times100\%.
+$$
+
+This metric requires explicit transmit/receive counters and a defined observation period. It is not a performance result supplied by the repository as it currently stands.
+
+## 7. Source-status logic
+
+The v7 script derives five Boolean indicators for the central supply, wind-related source, PV-related source, diesel generator, and battery. These indicators are assigned using voltage-threshold conditions in the Python code. The current implementation uses threshold values around **45–46** in the corresponding voltage comparisons.
+
+The rule-based indicators are intended as demonstration/status logic. Before using them for real energy management, the developer must:
+
+- confirm the voltage variable and engineering unit for every source;
+- derive thresholds from the nominal voltage and allowable operating range of the actual source and converter;
+- implement hysteresis and time qualification to avoid rapid switching near a threshold;
+- define source priority, interlocks, protection conditions, and fail-safe states;
+- validate the algorithm in simulation and then under a controlled hardware test.
+
+The current threshold expressions should therefore not be interpreted as a validated dispatch algorithm or as a safety-rated controller.
+
+## 8. Data acquisition and communication workflow
+
+The general workflow supported by the repository is:
 
 ```text
-Invertor/Invertor.pdsprj
+1. Open the required Proteus project
+              ↓
+2. Check circuit parameters and component connections
+              ↓
+3. Associate the Arduino Mega model with the correct HEX image
+              ↓
+4. Configure the virtual/physical serial interface
+              ↓
+5. Run the Proteus simulation
+              ↓
+6. Start the Python serial application
+              ↓
+7. Check incoming serial messages and variable mapping
+              ↓
+8. Establish the configured cloud connection
+              ↓
+9. Inspect the cloud variables and source-status indicators
+              ↓
+10. Save logs and document the experimental configuration
 ```
 
-Ushbu modul elektr energiyasini o‘zgartirish bilan bog‘liq jarayonlarni elektron sxema asosida modellashtirish imkonini beradi.
+### 8.1. Serial message handling
 
----
+The v7 script opens a serial interface using `pyserial`, reads incoming lines, decodes them as UTF-8, and looks for key/value messages separated by ` = `. The key is used to select the corresponding registered cloud variable, while the value is converted to a floating-point number for numeric measurements. Wind direction is additionally mapped from an angle to one of eight compass sectors.
 
-# 📡 MQTT orqali ma’lumot almashish
+The serial message format generated by the Arduino/Proteus side must therefore be consistent with the keys expected by the Python parser. A change in spelling, spacing, units, or delimiters can prevent a value from being recognised or correctly mapped.
 
-`MQQT v2/` katalogi tizimdagi ma’lumotlarni kommunikatsiya qilish uchun ishlab chiqilgan MQTT komponentlarini o‘z ichiga oladi.
+### 8.2. Current v7 communication configuration
 
-Asosiy Proteus loyihasi:
+| Parameter | Value visible in the v7 script | Notes |
+|---|---|---|
+| Serial interface | `COM3` | Example/default Windows port; change for the local system |
+| Baud rate | `9600` | Must match the transmitting firmware/virtual terminal configuration |
+| Serial timeout | `1 s` | Configured in the serial connection call |
+| Serial processing | Background thread | The serial-reading function runs in a daemon thread |
+| Inter-read delay | `0.5 s` | Delay in the serial-reading loop; not a guaranteed sampling period |
+| Cloud client | `ArduinoCloudClient` | Arduino IoT Cloud integration in the v7 script |
 
-```text
-MQQT v2/mqqt_v2.pdsprj
+## 9. Installation and execution
+
+### 9.1. Clone the repository
+
+```bash
+git clone https://github.com/aaotemirov/Energiya_monitoringi_imitatsiyasi.git
+cd Energiya_monitoringi_imitatsiyasi
 ```
 
-Ushbu katalogda Python asosidagi Serial aloqa dasturlarining bir nechta tajriba versiyalari ham mavjud:
+### 9.2. Software requirements
 
-```text
-Serial_sent_v2.py
-Serial_sent_v3.py
-Serial_sent_v4.py
-Serial_sent_v5.py
-Serial_sent_v6.py
-Serial_sent_v7.py
+- Windows or another operating system supported by the installed Proteus and Python environments;
+- Proteus Design Suite capable of opening the supplied `.pdsprj` files;
+- Arduino Mega device model/library available in the Proteus installation;
+- Python 3;
+- a serial interface or virtual COM-port pair configured for the simulation;
+- access to an Arduino IoT Cloud device configured with the variables used by the Python application, when running the cloud-enabled v7 script.
+
+The repository does not define exact software versions in this README. For a reproducible study, record the Proteus version, Python version, operating system, Arduino library versions, and the exact repository commit or Git tag used in each experiment.
+
+### 9.3. Install Python dependencies
+
+Create and activate a virtual environment, then install the required packages:
+
+```bash
+python -m venv .venv
 ```
 
-Bu versiyalar ishlab chiqish jarayonida ma’lumot uzatish mexanizmlarini sinash va takomillashtirish uchun foydalanilgan.
+Windows PowerShell:
 
----
-
-# 🖥️ Python va Serial aloqa
-
-Python dasturlari kompyuter va mikrokontroller o‘rtasidagi Serial aloqa jarayonini tashkil qilishda ishlatiladi.
-
-Asosiy dasturlardan biri:
-
-```text
-Serial_sent_v7.py
+```powershell
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install pyserial arduino-iot-cloud
 ```
 
-Serial aloqa quyidagi vazifalarni bajarish uchun mo‘ljallangan:
+If the installed Arduino IoT Cloud library uses a different package distribution name in your Python environment, follow the package's official installation instructions. A `requirements.txt` file should be added to the repository once the tested dependency versions have been fixed.
 
-* ma’lumotlarni mikrokontrollerga yuborish;
-* mikrokontrollerdan ma’lumotlarni qabul qilish;
-* tizim komponentlari o‘rtasida kommunikatsiyani tashkil qilish;
-* keyingi MQTT kommunikatsiyasi uchun ma’lumotlarni tayyorlash.
+### 9.4. Configure the serial port
 
----
+Before starting the Python application, confirm the COM-port number assigned to the virtual serial interface or physical device. The sender and receiver must be connected as a valid serial pair, and both ends must use the same baud rate and compatible message format.
 
-# 🔬 Proteus simulyatsiyasi
+The current script uses `COM3` and `9600` baud as editable defaults. Do not assume that `COM3` will be available on another computer.
 
-Loyihaning apparat qismi **Proteus Design Suite** muhitida modellashtirilgan.
+### 9.5. Configure cloud credentials securely
 
-Proteus orqali quyidagi jarayonlarni virtual muhitda tekshirish mumkin:
+**Never commit device secrets, API keys, passwords, or access tokens to GitHub.** The previously published version of `Serial_sent_v7.py` contains hard-coded cloud credentials. Those credentials should be revoked/rotated immediately, and the source code and repository history should be reviewed before further public distribution.
 
-1. Elektr sxemalarining ishlashi;
-2. komponentlarning o‘zaro bog‘lanishi;
-3. Arduino Mega ishlashi;
-4. elektr energiyasini uzatish va qabul qilish;
-5. invertor ishlash jarayoni;
-6. Serial kommunikatsiya;
-7. tizimning turli konfiguratsiyalarini sinash.
+For future versions, read credentials from environment variables rather than hard-coding them. For example, the Python configuration can be written as:
 
-Bu yondashuv real apparat prototipini yaratishdan oldin tizimning asosiy funksiyalarini virtual muhitda tekshirish imkonini beradi.
+```python
+import os
 
----
+DEVICE_ID = os.environ["ARDUINO_CLOUD_DEVICE_ID"]
+SECRET_KEY = os.environ["ARDUINO_CLOUD_SECRET_KEY"]
+```
 
-# 🧠 Apparat-dasturiy integratsiya
+Set the variables in Windows PowerShell for the current terminal session:
 
-Loyiha uchta asosiy qatlamning integratsiyasiga asoslanadi:
+```powershell
+$env:ARDUINO_CLOUD_DEVICE_ID = "YOUR_DEVICE_ID"
+$env:ARDUINO_CLOUD_SECRET_KEY = "YOUR_ROTATED_SECRET"
+```
 
-| Qatlam                  | Texnologiya  | Vazifasi                               |
-| ----------------------- | ------------ | -------------------------------------- |
-| Elektron model          | Proteus      | Elektr sxemalarini simulyatsiya qilish |
-| Boshqaruv               | Arduino Mega | Mikrokontroller asosidagi boshqaruv    |
-| Dasturiy aloqa          | Python       | Serial kommunikatsiya                  |
-| Tarmoq kommunikatsiyasi | MQTT         | Ma’lumot almashish                     |
+Use your own newly generated credentials. Do not place real credentials in README examples, screenshots, issue reports, or commit messages. If credentials were committed previously, deleting them from the latest file does not invalidate the exposed credential and does not remove it from the Git history; rotate/revoke first, then clean the history if appropriate.
 
----
+### 9.6. Run the simulation and Python application
 
-# 📁 Repository tuzilishi
+1. Open the selected `.pdsprj` file in Proteus.
+2. Check the schematic and component properties.
+3. Set the Arduino Mega program file to the matching HEX image, where required.
+4. Configure the serial interface and run the simulation.
+5. Open a terminal in the repository directory.
+6. Activate the Python environment and run:
+
+```bash
+python Serial_sent_v7.py
+```
+
+7. Verify the serial messages in the console.
+8. Verify that the intended cloud variables are updated.
+9. Stop the application with `Ctrl+C` and confirm that the serial port and cloud client are closed cleanly.
+
+The exact run order may depend on the virtual COM-port software and the Proteus terminal configuration used on the host computer.
+
+## 10. Experimental protocol and reproducibility
+
+For every reported experiment, record the following information:
+
+| Item | Information to record |
+|---|---|
+| Repository version | Commit hash or Git tag |
+| Simulation environment | Proteus version and project filename |
+| Embedded interface | Arduino Mega model, firmware HEX filename, clock and relevant pin configuration |
+| Host environment | Operating system and Python version |
+| Serial configuration | COM port, baud rate, timeout, and message format |
+| Cloud configuration | Service used, variable names, and connection status; never publish secrets |
+| Electrical setup | Circuit topology, component values, nominal voltage/current, and load conditions |
+| Measurement setup | Sensor model, range, calibration method, sampling method, and units |
+| Test conditions | Initial state, operating point, test duration, and scenario description |
+| Results | Raw data, processed data, plots, and calculation scripts |
+
+A recommended experimental sequence is:
+
+1. **Baseline verification:** run each Proteus module independently and confirm that its key electrical nodes behave as expected.
+2. **Interface verification:** test the Arduino/serial data path with known test values.
+3. **Parser verification:** confirm that every serial key maps to the intended Python/cloud variable and that malformed lines are handled safely.
+4. **Cloud verification:** confirm connectivity and updates for each registered variable.
+5. **Integrated test:** run the selected electrical modules together and record the operating conditions.
+6. **Repeatability test:** repeat each scenario using the same configuration and compare the recorded measurements.
+7. **Reporting:** publish the exact configuration, raw data, processing method, and uncertainty or limitations alongside any scientific results.
+
+## 11. Suggested performance indicators
+
+The following indicators can be evaluated when the corresponding raw measurements and timestamps are available:
+
+| Indicator | Definition | Required data |
+|---|---|---|
+| DC power | $P_{DC}=U_{DC}I_{DC}$ | DC voltage and current |
+| AC active power | $P_{AC}=\frac{1}{N}\sum u[k]i[k]$ | Synchronous AC voltage/current samples |
+| Energy | Numerical integration of power over time | Power samples and timestamps |
+| Inverter efficiency | $\eta_{inv}=P_{out}/P_{in}\times100\%$ | Input/output active power |
+| Mean communication latency | $\overline{\tau}=\frac{1}{N}\sum\tau_k$ | Paired timestamps |
+| Message delivery ratio | $PDR=N_{received}/N_{transmitted}\times100\%$ | Message counters or sequence numbers |
+| Measurement error | $e=x_{meas}-x_{ref}$ | Measured and reference values |
+| Relative error | $\delta=|x_{meas}-x_{ref}|/|x_{ref}|\times100\%$ | Measured and non-zero reference values |
+
+These are proposed evaluation metrics, not pre-reported experimental outcomes. Numerical performance claims should be added only after the test procedure, dataset, reference method, and uncertainty have been documented.
+
+## 12. Repository structure
+
+The structure below follows the directory and file names currently documented for this repository. Some backup directories may contain additional files.
 
 ```text
 Energiya_monitoringi_imitatsiyasi/
@@ -217,163 +503,79 @@ Energiya_monitoringi_imitatsiyasi/
 │   └── Project Backups/
 │
 ├── Serial_sent_v7.py
+├── rasm/
+│   └── Simulation images
 │
-└── rasm/
-    └── Simulyatsiya rasmlari
+└── README.md
 ```
 
----
+## 13. Current status and limitations
 
-# 🧪 Tajriba va simulyatsiya jarayoni
+The repository represents a research and simulation prototype. The following limitations should be considered when interpreting or reusing it:
 
-Loyiha bilan ishlashning umumiy ketma-ketligi:
+- the exact Proteus, Python, and library versions are not yet fixed in a dependency manifest;
+- the serial port and baud rate in the v7 script are configuration defaults and may need adaptation;
+- the v7 script demonstrates Arduino IoT Cloud integration; it should not be described as a direct MQTT implementation without verifying a broker connection in the relevant code;
+- the source-status thresholds are hard-coded demonstration rules and are not a validated protection or energy-management strategy;
+- calibration coefficients, uncertainty budgets, and traceability to reference instruments are not specified in the README;
+- no numerical claims for accuracy, latency, packet delivery, inverter efficiency, or long-term reliability are made here;
+- simulation results should be distinguished from physical laboratory measurements in any paper or report.
 
-```text
-1. Proteus sxemasini ochish
-          ↓
-2. Elektr komponentlarini sozlash
-          ↓
-3. Arduino dasturini yuklash
-          ↓
-4. Simulyatsiyani ishga tushirish
-          ↓
-5. Serial ma’lumot almashinuvini tekshirish
-          ↓
-6. Python dasturini ishga tushirish
-          ↓
-7. MQTT kommunikatsiyasini tekshirish
-          ↓
-8. Natijalarni tahlil qilish
-```
+## 14. Citation
 
----
+If this repository is used in a scientific publication, thesis, or technical report, cite the exact version that was used. A version-specific DOI can be created by archiving a GitHub release with Zenodo. Until a DOI has actually been assigned, do not insert a placeholder DOI as though it were a valid identifier.
 
-# 💻 Foydalanilgan texnologiyalar
+### Suggested APA-style citation (without DOI)
 
-* **Proteus Design Suite** — elektron sxemalarni loyihalash va simulyatsiya qilish;
-* **Arduino Mega** — mikrokontroller asosidagi boshqaruv;
-* **Python** — Serial aloqa va yordamchi dasturlar;
-* **MQTT** — xabarlar asosidagi kommunikatsiya;
-* **Serial Communication** — qurilmalar o‘rtasidagi ma’lumot almashish;
-* **Git** — versiyalarni boshqarish;
-* **GitHub** — dasturiy kod va loyiha fayllarini saqlash.
+Temirov, A. (2026). *Energy Monitoring System: Simulation, Data Acquisition, and Cloud-Based Monitoring* [Computer software]. GitHub. https://github.com/aaotemirov/Energiya_monitoringi_imitatsiyasi
 
----
-
-# 🔁 Reproduksiya
-
-Tadqiqot natijalarini qayta ishlab ko‘rish uchun:
-
-1. Repository'ni klonlash;
-2. Tegishli Proteus loyihasini ochish;
-3. Arduino Mega uchun `.HEX` faylni ulash;
-4. Proteus simulyatsiyasini ishga tushirish;
-5. Python Serial dasturini ishga tushirish;
-6. MQTT kommunikatsiyasini sozlash;
-7. natijalarni qayta tekshirish.
-
-Repository:
-
-`https://github.com/aaotemirov/Energiya_monitoringi_imitatsiyasi`
-
----
-
-# 📚 Ilmiy foydalanish va iqtibos keltirish
-
-Ushbu repository ilmiy maqolalar, konferensiya materiallari, bitiruv malakaviy ishlari, magistrlik dissertatsiyalari va boshqa ilmiy tadqiqotlarda loyiha manbasi sifatida keltirilishi mumkin.
-
-## GitHub orqali iqtibos
-
-**Temirov, A. (2026). Energiya Monitoring Tizimi — Imitatsiya, Ma’lumot Almashish va Boshqaruv. GitHub repository.**
-
-> DOI mavjud bo‘lgandan keyin ushbu citation DOI bilan yangilanadi.
-
-## BibTeX
+### BibTeX
 
 ```bibtex
-@software{temirov2026energiya,
-  author       = {Temirov, Azizbek},
-  title        = {Energiya Monitoring Tizimi — Imitatsiya, Ma'lumot Almashish va Boshqaruv},
-  year         = {2026},
-  publisher    = {GitHub},
-  url          = {https://github.com/aaotemirov/Energiya_monitoringi_imitatsiyasi}
+@software{temirov2026energy_monitoring,
+  author    = {Temirov, Azizbek},
+  title     = {Energy Monitoring System: Simulation, Data Acquisition, and Cloud-Based Monitoring},
+  year      = {2026},
+  publisher = {GitHub},
+  url       = {https://github.com/aaotemirov/Energiya_monitoringi_imitatsiyasi},
+  note      = {Accessed: 2026-12-05}
 }
 ```
 
-## APA
+### DOI recommendation
 
-```text
-Temirov, A. (2026). Energiya Monitoring Tizimi — Imitatsiya, Ma’lumot Almashish va Boshqaruv [Computer software]. GitHub.
-```
+To obtain a persistent DOI, create a tagged release, connect the repository to Zenodo, and archive that release. Once Zenodo assigns a DOI, update the citation metadata and add a `CITATION.cff` file containing the canonical author, title, version, release date, and DOI.
 
----
+## 15. Versioning
 
-# 🏷️ DOI
-
-Ushbu repository uchun DOI **Zenodo orqali arxivlangandan keyin** ushbu bo‘limga joylashtiriladi.
-
-```text
-DOI: [Zenodo tomonidan beriladigan DOI]
-```
-
-DOI olingandan keyin yuqoridagi GitHub citation, BibTeX va APA ma’lumotlari DOI bilan yangilanadi.
-
----
-
-# 📌 Versiyalash
-
-Ilmiy tadqiqotlarda natijalarning takrorlanishini ta’minlash uchun repository versiyalarini saqlash tavsiya etiladi.
-
-Har bir muhim ilmiy yoki texnik o‘zgarish uchun Git tag yaratish mumkin:
+Use Git tags to identify the exact software and simulation configuration used in an experiment:
 
 ```bash
 git tag v1.0.0
 git push origin v1.0.0
 ```
 
-Masalan:
+An example versioning convention is:
 
-```text
-v1.0.0 — Dastlabki barqaror versiya
-v1.1.0 — MQTT kommunikatsiyasi
-v1.2.0 — Serial aloqa takomillashtirilishi
-v2.0.0 — Tizimning yangi konfiguratsiyasi
-```
+- `v1.0.0` – initial documented research release;
+- `v1.1.0` – verified communication-layer update;
+- `v1.2.0` – serial parser and data-mapping update;
+- `v2.0.0` – major system architecture or model revision.
 
----
+Only create a release tag after the files, dependencies, configuration, and documentation for that version have been checked.
 
-# 👤 Muallif
+## 16. Author
 
 **Azizbek Temirov**
 
-Elektr energetikasi, avtomatlashtirish, elektron tizimlar va energiya monitoringi yo‘nalishlarida tadqiqot va dasturiy-apparat tizimlarini ishlab chiqish.
+Research and development interests represented by this repository include electrical-energy systems, circuit simulation, embedded systems, serial communication, and energy monitoring.
+
+## 17. License
+
+No open-source license is currently specified in this README. Unless a license file is added to the repository, users should not assume that the code or project files are distributed under MIT, Apache-2.0, or another open-source license. Select and add a license only after confirming the ownership and redistribution permissions for all included files, libraries, schematics, and third-party assets.
 
 ---
 
-# 📄 Litsenziya
+**Project status:** Research prototype / simulation and software-integration stage.
 
-Litsenziya turi repository egasi tomonidan belgilanadi.
-
-Agar loyiha ochiq ilmiy dasturiy ta’minot sifatida tarqatiladigan bo‘lsa, MIT, Apache-2.0 yoki boshqa mos litsenziyalardan birini tanlash mumkin.
-
----
-
-# 📖 Citation
-
-Agar ushbu repository'dan ilmiy tadqiqotda foydalanilgan bo‘lsa, repository'ga citation berish tavsiya etiladi.
-
-**DOI mavjud bo‘lgandan keyingi asosiy citation shakli:**
-
-```text
-Temirov, A. (2026). Energiya Monitoring Tizimi — Imitatsiya, Ma’lumot Almashish va Boshqaruv. DOI: [DOI]
-```
-
----
-
-## 🔗 Repository
-
-[Energiya_monitoringi_imitatsiyasi — GitHub](https://github.com/aaotemirov/Energiya_monitoringi_imitatsiyasi?utm_source=chatgpt.com)
-
----
-
-**Loyiha holati:** Faol ishlab chiqish / tadqiqot va simulyatsiya bosqichi.
+**Repository:** <https://github.com/aaotemirov/Energiya_monitoringi_imitatsiyasi>
