@@ -529,16 +529,14 @@ If this repository is used in a scientific publication, thesis, or technical rep
 
 Temirov, A. (2026). *Energy Monitoring System: Simulation, Data Acquisition, and Cloud-Based Monitoring* [Computer software]. GitHub. https://github.com/aaotemirov/Energiya_monitoringi_imitatsiyasi
 
-### BibTeX
-
-```bibtex
 @software{temirov2026energy_monitoring,
   author    = {Temirov, Azizbek},
-  title     = {Energy Monitoring System: Simulation, Data Acquisition, and Cloud-Based Monitoring},
+  title     = {{Energy Monitoring System: Simulation, Data Acquisition, and Cloud-Based Monitoring}},
   year      = {2026},
-  publisher = {GitHub},
-  url       = {https://github.com/aaotemirov/Energiya_monitoringi_imitatsiyasi},
-  note      = {Accessed: 2026-12-05}
+  publisher = {Zenodo},
+  version   = {1.0.0},
+  doi       = {10.5281/zenodo.24866193},
+  url       = {https://doi.org/10.5281/zenodo.24866193}
 }
 ```
 
