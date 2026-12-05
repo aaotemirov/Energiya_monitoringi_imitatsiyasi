@@ -3,6 +3,7 @@
 **A hardware–software research platform for modelling, simulating, instrumenting, and monitoring electrical energy-system components**
 
 [![Repository](https://img.shields.io/badge/GitHub-Repository-181717?logo=github)](https://github.com/aaotemirov/Energiya_monitoringi_imitatsiyasi)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24866193.svg)](https://doi.org/10.5281/zenodo.24866193)
 [![Platform](https://img.shields.io/badge/Simulation-Proteus-blue)](https://www.labcenter.com/)
 [![Controller](https://img.shields.io/badge/Controller-Arduino%20Mega-00979D?logo=arduino)](https://www.arduino.cc/)
 [![Language](https://img.shields.io/badge/Language-Python-3776AB?logo=python&logoColor=white)](https://www.python.org/)
@@ -523,12 +524,20 @@ The repository represents a research and simulation prototype. The following lim
 
 ## 14. Citation
 
-If this repository is used in a scientific publication, thesis, or technical report, cite the exact version that was used. A version-specific DOI can be created by archiving a GitHub release with Zenodo. Until a DOI has actually been assigned, do not insert a placeholder DOI as though it were a valid identifier.
+The archived software release is identified by the Digital Object Identifier (DOI) below. Cite the Zenodo record when referring to the archived version, and use the GitHub repository URL when referring to the actively maintained source code.
 
-### Suggested APA-style citation (without DOI)
+- **DOI:** [10.5281/zenodo.24866193](https://doi.org/10.5281/zenodo.24866193)
+- **Zenodo record:** https://zenodo.org/records/24866193
+- **Source-code repository:** https://github.com/aaotemirov/Energiya_monitoringi_imitatsiyasi
+- **Archived version:** `1.0.0`
 
-Temirov, A. (2026). *Energy Monitoring System: Simulation, Data Acquisition, and Cloud-Based Monitoring* [Computer software]. GitHub. https://github.com/aaotemirov/Energiya_monitoringi_imitatsiyasi
+### APA-style citation
 
+Temirov, A. (2026). *Energy Monitoring System: Simulation, Data Acquisition, and Cloud-Based Monitoring* (Version 1.0.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24866193
+
+### BibTeX
+
+```bibtex
 @software{temirov2026energy_monitoring,
   author    = {Temirov, Azizbek},
   title     = {{Energy Monitoring System: Simulation, Data Acquisition, and Cloud-Based Monitoring}},
@@ -536,13 +545,18 @@ Temirov, A. (2026). *Energy Monitoring System: Simulation, Data Acquisition, and
   publisher = {Zenodo},
   version   = {1.0.0},
   doi       = {10.5281/zenodo.24866193},
-  url       = {https://doi.org/10.5281/zenodo.24866193}
+  url       = {https://doi.org/10.5281/zenodo.24866193},
+  note      = {Source code is maintained in the associated GitHub repository}
 }
 ```
 
-### DOI recommendation
+### DOI badge
 
-To obtain a persistent DOI, create a tagged release, connect the repository to Zenodo, and archive that release. Once Zenodo assigns a DOI, update the citation metadata and add a `CITATION.cff` file containing the canonical author, title, version, release date, and DOI.
+```markdown
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24866193.svg)](https://doi.org/10.5281/zenodo.24866193)
+```
+
+For reproducibility, cite the specific archived version used in the study. A later Zenodo release may receive a separate version-specific DOI; retain the DOI of the exact version used rather than silently replacing it with a newer release DOI.
 
 ## 15. Versioning
 
