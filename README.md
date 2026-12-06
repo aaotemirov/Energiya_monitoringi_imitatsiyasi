@@ -53,7 +53,7 @@ The platform is organised into a sequence of electrical, embedded, host-computin
 The platform is organised into a sequence of electrical, embedded, host-computing, and remote-monitoring layers.
 
 <p align="center">
-  <img src="rasm/architecture.png"
+  <img src="rasm/IoT Electrical Energy Monitoring Architecture.png"
        alt="Electrical-Energy System Architecture"
        width="100%">
 </p>
