@@ -48,29 +48,19 @@ The project addresses the following objectives:
 
 The platform is organised into a sequence of electrical, embedded, host-computing, and remote-monitoring layers.
 
-```text
-                 ELECTRICAL-ENERGY SYSTEM MODEL
-                               │
-             ┌─────────────────┼─────────────────┐
-             │                 │                 │
-       TRANSMISSION        INVERTER         RECEPTION
-          MODEL              MODEL             MODEL
-             │                 │                 │
-             └─────────────────┴─────────────────┘
-                               │
-                    ARDUINO MEGA INTERFACE
-                               │
-                     SERIAL COMMUNICATION
-                         (e.g., COM3)
-                               │
-                         PYTHON HOST
-                    parsing / mapping / logging
-                               │
-                   CLOUD COMMUNICATION LAYER
-                   Arduino IoT Cloud in v7 script
-                               │
-                    REMOTE MONITORING VARIABLES
-                electrical / environmental / status data
+```## 3. System architecture
+
+The platform is organised into a sequence of electrical, embedded, host-computing, and remote-monitoring layers.
+
+<p align="center">
+  <img src="rasm/architecture.png"
+       alt="Electrical-Energy System Architecture"
+       width="100%">
+</p>
+
+<p align="center">
+  <strong>Figure 1.</strong> Overall architecture of the electrical-energy system model and remote monitoring platform.
+</p>
 ```
 
 **Implementation note.** The folder is currently named `MQQT v2` in the repository. However, the inspected root-level `Serial_sent_v7.py` imports `ArduinoCloudClient` from `arduino_iot_cloud` and connects to **Arduino IoT Cloud**. Therefore, this README does not describe that script as a direct MQTT client. The directory name is retained here to match the existing repository path. The presence of an MQTT-specific Proteus project or earlier experimental files should not be interpreted as proof that the `Serial_sent_v7.py` implementation publishes directly to an MQTT broker.
