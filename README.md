@@ -48,7 +48,7 @@ The project addresses the following objectives:
 
 The platform is organised into a sequence of electrical, embedded, host-computing, and remote-monitoring layers.
 
-```## 3. System architecture
+## 3. System architecture
 
 The platform is organised into a sequence of electrical, embedded, host-computing, and remote-monitoring layers.
 
@@ -61,7 +61,6 @@ The platform is organised into a sequence of electrical, embedded, host-computin
 <p align="center">
   <strong>Figure 1.</strong> Overall architecture of the electrical-energy system model and remote monitoring platform.
 </p>
-```
 
 **Implementation note.** The folder is currently named `MQQT v2` in the repository. However, the inspected root-level `Serial_sent_v7.py` imports `ArduinoCloudClient` from `arduino_iot_cloud` and connects to **Arduino IoT Cloud**. Therefore, this README does not describe that script as a direct MQTT client. The directory name is retained here to match the existing repository path. The presence of an MQTT-specific Proteus project or earlier experimental files should not be interpreted as proof that the `Serial_sent_v7.py` implementation publishes directly to an MQTT broker.
 
